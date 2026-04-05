@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Колело на Късмета</title>
+    <style>
+        body { text-align: center; font-family: Arial; padding-top: 50px; }
+        #wheel { width: 300px; height: 300px; border-radius: 50%; border: 5px solid #333; transition: transform 3s ease-out; display: inline-block; background: conic-gradient(red 0% 20%, blue 20% 40%, yellow 40% 60%, green 60% 80%, purple 80% 100%); }
+    </style>
+</head>
+<body>
+    <h1>Завърти и спечели!</h1>
+    <div id="wheel"></div><br><br>
+    <input type="text" id="nameInput" placeholder="Въведи име">
+    <button onclick="spin()">ВЪРТИ!</button>
+    <h2 id="result"></h2>
+
+    <script>
+        function spin() {
+            const name = document.getElementById('nameInput').value.toLowerCase();
+            const wheel = document.getElementById('wheel');
+            const result = document.getElementById('result');
+            
+            // ТАЙНАТА: Ако името е "ivan", винаги печели (спира на лилаво/награда)
+            // За всички останали спира на "Опитай пак" (червено)
+            let rotation = (name === "ivan") ? 1800 + 324 : 1800 + 36; 
+            
+            wheel.style.transform = `rotate(${rotation}deg)`;
+            
+            setTimeout(() => {
+                result.innerText = (name === "ivan") ? "ЧЕСТИТО! Спечели Джакпота! 🏆" : "Опитай пак следващия път... 😢";
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
